@@ -46,6 +46,8 @@ func (s *Scheduler) Start(ctx context.Context) {
 		defer t.Stop()
 		for {
 			select {
+			case <-ctx.Done():
+				return
 			case <-s.stop:
 				return
 			case <-t.C:
